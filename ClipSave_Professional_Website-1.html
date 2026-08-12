@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipSave — Save Your Favorite Videos</title>
+<meta name="description" content="ClipSave is a clean, fast social video utility for content you own or are authorized to save.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;background:#070910;color:#f7f8fb}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}
+.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#b9c1ff);color:#080910;font-weight:900}
+.navlinks{display:flex;gap:26px;color:#9da5b8;font-size:14px}.navlinks a:hover{color:white}
+.hero{text-align:center;padding:92px 0 75px}
+.pill{display:inline-block;padding:9px 14px;border:1px solid #252b3a;border-radius:999px;color:#aab2c3;background:#0c1019;font-size:12px}
+h1{font-size:clamp(48px,8vw,88px);line-height:.94;letter-spacing:-4px;margin:25px auto 22px;max-width:900px}
+h1 span{color:#7f889d}.hero p{max-width:690px;margin:0 auto 34px;color:#9da5b8;line-height:1.7}
+.box{max-width:780px;margin:auto;padding:14px;background:#0d111a;border:1px solid #252b3a;border-radius:22px;box-shadow:0 25px 90px #0009}
+.row{display:flex;gap:10px}.row input{flex:1;min-width:0;background:#070910;border:1px solid #2a3141;color:white;border-radius:14px;padding:18px;font-size:15px;outline:none}.row input:focus{border-color:#7884ff}
+button{border:0;border-radius:14px;padding:0 26px;background:white;color:#080910;font-weight:800;font-size:14px;cursor:pointer}button:hover{transform:translateY(-1px)}
+.status{min-height:22px;text-align:left;padding:10px 4px 0;color:#8f99ad;font-size:13px}.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{padding:7px 11px;background:#161b27;color:#aeb6c8;border-radius:999px;font-size:11px}
+.small{font-size:12px!important;color:#697387!important;margin-top:15px!important}
+section{padding:78px 0}.section-title{text-align:center;font-size:36px;letter-spacing:-1.5px;margin:0 0 12px}.section-sub{text-align:center;color:#858ea1;max-width:620px;margin:0 auto 34px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#0d111a;border:1px solid #202737;border-radius:20px;padding:26px}.icon{font-size:24px}.card h3{margin:18px 0 9px}.card p{margin:0;color:#858ea1;line-height:1.65;font-size:14px}
+.cta{background:linear-gradient(135deg,#111728,#0c1019);border:1px solid #242c3e;border-radius:28px;text-align:center;padding:55px 25px}.cta h2{font-size:40px;letter-spacing:-2px;margin:0 0 12px}.cta p{color:#8993a7;margin:0 auto 25px;max-width:570px;line-height:1.6}
+.faq{max-width:760px;margin:auto}.faq details{border-bottom:1px solid #202737;padding:19px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:#858ea1;line-height:1.6;font-size:14px}
+footer{border-top:1px solid #1b2130;padding:30px 0;color:#697387;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px}
+@media(max-width:700px){.navlinks{display:none}.hero{padding-top:55px}h1{letter-spacing:-2.5px}.row{flex-direction:column}.row button{height:54px}.grid{grid-template-columns:1fr}.cta h2{font-size:32px}.foot{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#"><span class="mark">▶</span> ClipSave</a>
+  <div class="navlinks"><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
+</nav>
+
+<header class="hero">
+  <div class="pill">⚡ Simple • Fast • Mobile-first</div>
+  <h1>Save the videos<br><span>you’re allowed to keep.</span></h1>
+  <p>Paste a supported public video URL and get started. ClipSave is designed for content you own or have permission to save.</p>
+  <div class="box">
+    <div class="row">
+      <input id="url" type="url" placeholder="Paste video URL here..." aria-label="Video URL">
+      <button onclick="processUrl()">Download</button>
+    </div>
+    <div id="status" class="status"></div>
+    <div class="chips"><span class="chip">TikTok</span><span class="chip">Instagram</span><span class="chip">Facebook</span><span class="chip">YouTube</span></div>
+  </div>
+  <p class="small">Only save content you own or are authorized to download. Platform terms and copyright rules apply.</p>
+</header>
+
+<section id="features">
+<h2 class="section-title">Everything feels simple</h2>
+<p class="section-sub">A professional interface built to be fast, clear and easy to use on both phones and computers.</p>
+<div class="grid">
+<div class="card"><div class="icon">⚡</div><h3>Fast experience</h3><p>Minimal interface with no unnecessary steps between pasting a link and processing it.</p></div>
+<div class="card"><div class="icon">📱</div><h3>Mobile ready</h3><p>Responsive layout that looks clean on Android, iPhone, tablets and desktop screens.</p></div>
+<div class="card"><div class="icon">🔒</div><h3>Permission first</h3><p>Designed around content you own or have permission to save instead of bypassing platform restrictions.</p></div>
+</div>
+</section>
+
+<section id="how">
+<h2 class="section-title">How it works</h2>
+<p class="section-sub">Three simple steps for an authorized download workflow.</p>
+<div class="grid">
+<div class="card"><b>01</b><h3>Copy</h3><p>Copy the URL of eligible public content.</p></div>
+<div class="card"><b>02</b><h3>Paste</h3><p>Paste the link into the ClipSave box.</p></div>
+<div class="card"><b>03</b><h3>Process</h3><p>Your connected, compliant backend can process the request.</p></div>
+</div>
+</section>
+
+<section>
+<div class="cta">
+<h2>Ready to build your downloader?</h2>
+<p>This frontend is ready. Connect a permitted backend/API for actual media processing.</p>
+<a href="#faq"><button style="height:50px">Learn more</button></a>
+</div>
+</section>
+
+<section id="faq">
+<h2 class="section-title">FAQ</h2>
+<div class="faq">
+<details open><summary>Is ClipSave free?</summary><p>The interface can be hosted on free static hosting. Backend/API costs depend on the service you connect.</p></details>
+<details><summary>Does this page download videos by itself?</summary><p>No. A browser-only page cannot reliably provide a compliant multi-platform downloader. A backend or permitted platform API is required for actual processing.</p></details>
+<details><summary>Can I use it commercially?</summary><p>You can use the design as a starting point, but make sure your backend, content sources and use comply with the relevant platform terms and copyright law.</p></details>
+</div>
+</section>
+
+<footer><div class="foot"><span>© 2026 ClipSave</span><span>Built for permitted content only</span></div></footer>
+</div>
+<script>
+function processUrl(){
+ const input=document.getElementById('url'),status=document.getElementById('status'),u=input.value.trim();
+ if(!u){status.textContent='Please paste a video URL first.';return}
+ try{
+   const host=new URL(u).hostname.replace(/^www\./,'').toLowerCase();
+   const ok=['tiktok.com','instagram.com','facebook.com','youtube.com','youtu.be'].some(x=>host===x||host.endsWith('.'+x));
+   if(!ok){status.textContent='Please enter a TikTok, Instagram, Facebook or YouTube URL.';return}
+   status.textContent='URL accepted. Connect your permitted backend/API here to process the download.';
+ }catch(e){status.textContent='Please enter a valid URL starting with https://';}
+}
+</script>
+</body>
+</html>
